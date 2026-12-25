@@ -7,7 +7,7 @@ part "Tub" {
 
   param length = 73 mm in 73..100 mm "Body length"
   param width = 42 mm in 42..70 mm "Body width"
-  param room = 19.8 mm in 19.8..40 mm "Height inside"
+  param room = 25 mm in 25..40 mm "Height inside"
   param skin_t = 0.8 mm in 0.6..1.2 mm "Plastic between magnet and locker"
   let wall = 2 mm
   let pocket_d = 10.4 mm
@@ -23,40 +23,52 @@ part "Tub" {
   // Softened edge, which also helps the first layer
   foot_edge = chamfer(edges(skin.bottom, skin.sides), 0.8 mm)
   // Room for the electronics
-  sketch room_plan on skin.top { outline = rect(length - 2 * wall, width - 2 * wall, corner: 3 mm) }
+  sketch room_plan on skin.top { outline = rect(length - 2 * wall, width - 2 * wall, corner: 2 mm) }
   room_cut = cut(room_plan, depth: room)
 
   // Low fences that keep the battery in its place
   sketch fence_plan on xy(floor_t) {
-    a = rect(1.2 mm, 26 mm, center: [-26 mm, 0])
-    b = rect(1.2 mm, 22 mm, center: [11 mm, 0])
+    a = rect(1.2 mm, 26 mm, center: [-30.3 mm, 0])
+    b = rect(1.2 mm, 22 mm, center: [1.3 mm, 0])
   }
   fences = extrude(fence_plan, 6 mm)
 
+  // The circuit board stands on these: two take M2 x 5 mm screws, and the low wall carries the USB end.
+  // why: screwed down, so that the locker's shaking reaches the sensor on it
+  let board_z = floor_t + 2.5 mm
+  sketch post_plan on xy(floor_t) {
+    posts = repeat(circle(d: 5.4 mm), at: [[6 mm, 15 mm], [6 mm, -15 mm]])
+    rest = rect(2 mm, 4 mm, center: [32.4 mm, -2.2 mm])
+  }
+  posts = extrude(post_plan, 2.5 mm)
+  sketch post_holes_plan on xy(board_z) { holes = repeat(circle(d: 1.6 mm), at: [[6 mm, 15 mm], [6 mm, -15 mm]]) }
+  post_holes = cut(post_holes_plan, depth: 4.2 mm)
+
   // Pockets for the four magnets, filled from inside: the plastic below keeps them in for good
-  sketch pocket_plan on xy(floor_t) { pockets = repeat(circle(d: pocket_d), at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [23.5 mm, 13 mm], [23.5 mm, -13 mm]]) }
+  sketch pocket_plan on xy(floor_t) { pockets = repeat(circle(d: pocket_d), at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [29 mm, 9.3 mm], [29 mm, -9.3 mm]]) }
   pockets = cut(pocket_plan, depth: floor_t - skin_t)
 
-  // Screws into the lid
+  // Screws into the lid. The case is this tall so that they pass above the LoRa board
   front_screws = hole(skin.front, at: [[-26.5 mm, screw_z], [26.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
   back_screws = hole(skin.back, at: [[-26.5 mm, screw_z], [26.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
 
   // Opening for a USB-C plug, closed by the rubber plug
-  param usb_z = 13.1 mm in 10..18 mm "USB opening, height above the locker"
-  sketch usb_plan on skin.right { opening = rect(12.6 mm, 9 mm, center: [0, usb_z], corner: 2 mm) }
+  param usb_z = 12.6 mm in 10..18 mm "USB opening, height above the locker"
+  let usb_y = 9.3 mm
+  sketch usb_plan on skin.right { opening = rect(12.6 mm, 9 mm, center: [usb_y, usb_z], corner: 2 mm) }
   usb_opening = cut(usb_plan, depth: wall + 0.5 mm)
   // Blind seat for the peg that keeps the USB plug from getting lost
-  leash_seat = hole(skin.right, at: [12.5 mm, usb_z], d: 3.2 mm, depth: 1.3 mm)
+  leash_seat = hole(skin.right, at: [usb_y - 12.5 mm, usb_z], d: 3.2 mm, depth: 1.3 mm)
 
-  // Thin round spot, to be drilled out only if the antenna goes outside a steel locker. It is on
-  // the gap between the battery and the radio, so a drill meets neither
+  // Thin round spot, to be drilled out only if the antenna goes outside a steel locker. It is
+  // between the battery and the radio boards, above the circuit board. Drill it before anything is fitted
   cable_spot = hole(skin.back, at: [-11.6 mm, 13 mm], d: 4.5 mm, depth: 1.2 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame magnets = place(pockets.floor, at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [23.5 mm, 13 mm], [23.5 mm, -13 mm]])
+  frame magnets = place(pockets.floor, at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [29 mm, 9.3 mm], [29 mm, -9.3 mm]])
   frame screw_places = axis(front_screws, at: skin.front)
   frame screw_places_back = axis(back_screws, at: skin.back)
-  frame battery_at = place(origin: [-7.5 mm, 0, floor_t + 0.2 mm], z: [0, 0, 1])
-  frame radio_at = place(origin: [23.5 mm, 0, floor_t + 1 mm], z: [0, 0, 1])
+  frame battery_at = place(origin: [-14.5 mm, -1 mm, floor_t + 0.2 mm], z: [0, 0, 1])
+  frame board_at = place(origin: [0, 0, board_z], z: [0, 0, 1])
   frame print_bed = place(skin.bottom, at: [0, 0])
 }

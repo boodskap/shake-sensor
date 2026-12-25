@@ -2,7 +2,7 @@
 
 A small battery puck that sticks to a locker, cupboard or cash box, feels when somebody moves, knocks or opens it, and tells you. It reports to a [home receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can print and build it yourself.
 
-![The puck, beside the optional antenna pod](docs/images/puck.png)
+![The puck between the optional holder and the optional antenna pod](docs/images/puck.png)
 
 > [!IMPORTANT]
 > **This is a convenience, not a certified burglar alarm.** It can miss an opening, and it can report a harmless knock. Do not rely on it to protect valuables or people.
@@ -18,7 +18,7 @@ A small battery puck that sticks to a locker, cupboard or cash box, feels when s
 - **Works on steel and wood.** Four magnets hold it on steel, and a stick-on holder is for everything else. Inside a steel locker, only the antenna goes out.
 - **Comes off to charge.** Pull it off, open the rubber plug and use any USB-C cable and charger.
 - **Runs 9 to 12 months on a charge.** That is [worked out, not measured](#battery-life).
-- **Simple to build.** Two boards that plug together and two wires to solder. 73 × 42 × 25 mm.
+- **Simple to build.** A small circuit board joins the parts, or you join two boards and two wires by hand. 73 × 42 × 31 mm.
 - **Home receiver or LoRaWAN.** Each puck can use either, and you can switch it later without opening it. Both can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
 ```mermaid
@@ -34,7 +34,7 @@ There is no solar panel, because lockers stand in dark places. A larger battery 
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -42,11 +42,11 @@ There is no solar panel, because lockers stand in dark places. A larger battery 
 
 ![Exploded view of the puck with every part named](docs/images/exploded.png)
 
-The magnets lie in pockets in the floor, behind 0.8 mm of plastic. The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the antenna, the wires and the optional holder are left out.
+The magnets lie in pockets in the floor, behind 0.8 mm of plastic. The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the antenna, the wires and the optional holder are left out. The pictures show the puck with its [circuit board](#circuit-board). It can also be [wired by hand](#wiring), in the same case.
 
 ## Parts and cost
 
-One puck costs about **₹2,500** in parts, plus about ₹200 for the case and assembly materials, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. Prices were seen in December 2026, and those marked "est." are estimates. DigiKey may add tax at checkout.
+One puck costs about **₹2,500** in parts, plus about ₹200 for the case and assembly materials, before delivery. The circuit board and its small parts come on top. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. Prices were seen in December 2026, and those marked "est." are estimates. DigiKey may add tax at checkout.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -57,15 +57,16 @@ One puck costs about **₹2,500** in parts, plus about ₹200 for the case and a
 | JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
 | Neodymium disc magnet 10 × 2 mm ([Probots](https://probots.co.in/10mm-x-2mm-neodymium-magnet-disc.html)) | 4 | 96 |
 | **Case and assembly** | | **200 (est.)** |
-| PETG filament, about 55 g with the holder and the pod, and TPU filament, about 1 g | | 50 |
+| PETG filament, about 60 g with the holder and the pod, and TPU filament, about 1 g | | 50 |
 | M2.5 × 8 mm pan head screws | 4 | 10 |
 | Epoxy glue, thin double-sided tape, foam tape, heat-shrink | | 140 |
 
 - **It must be the Sense version.** The plain XIAO nRF52840 has no accelerometer.
 - Check that a LoRa antenna for 865 MHz and pin headers come with the boards. If not, add about ₹150 (est.).
+- For the circuit board: the [parts list](hardware/pcb/fabrication/shake_sensor_parts_list.csv), a lead with a JST PH 2-pin plug for the battery in place of the plug above, and two M2 × 5 mm screws. The price depends on the maker and is not included here.
 - The optional holder needs 4 more magnets, about ₹96.
 - For a puck inside a steel locker, a U.FL extension cable may be needed, about ₹150 (est.).
-- No Indian shop with this exact cell in stock is confirmed yet. Any protected 3.7 V LiPo cell up to 35 × 30 × 12 mm fits.
+- No Indian shop with this exact cell in stock is confirmed yet. Any protected 3.7 V LiPo cell up to 35 × 30 × 12 mm should fit.
 
 You also need a soldering iron, a USB-C cable and a USB charger.
 
@@ -80,11 +81,15 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `holder_optional` | 1, only for lockers that are not steel | PETG |
 | `antenna_pod_optional` | 1, only for a puck inside a steel locker | PETG |
 
-Use a 0.4 mm nozzle, 0.2 mm layers and 4 walls.
+Use a 0.4 mm nozzle, 0.2 mm layers and 4 walls. **Print the lid with 6 walls and 50% infill,** and use well dried filament: its strength depends on how well the layers stick.
+
+**These files belong together.** The puck became taller, and its magnets and USB opening moved, on 25 December 2026 at 23:45 India time. Do not mix them with earlier prints.
 
 The first plate holds the two optional parts as well: delete what you do not need. The sellers do not state the size of the antenna. Measure yours before you print the pod, which has room for 14 × 60 mm, and change `antenna_w` and `antenna_l` in [`antenna_pod.part.txt`](hardware/source/antenna_pod.part.txt) if needed.
 
 ## Wiring
+
+This is the way to build it by hand. The [circuit board](#circuit-board) below replaces it.
 
 The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
@@ -98,6 +103,36 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | LoRa antenna | the small round socket on the Wio-SX1262 |
 
 The BAT pads are under the XIAO: solder that lead before the radio board covers them. D0, D6 and D7 stay free.
+
+**Cut pin D0 before you join the two boards.** The radio board ties D0 to 3V3 through 10 kΩ and has a button on it. This sensor does not use D0, but the cut never does harm, and other sensors of this family need it.
+
+1. Find D0: the first pin on the left, with the XIAO's USB socket at the top.
+2. Cut that pin flush with its black strip, so that it cannot enter the radio board.
+3. Plug the boards together. With no battery and no USB, a meter must not show about 10 kΩ between D0 and 3V3 on the XIAO.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It adds protection against a battery plugged in the wrong way round, and two capacitors at the radio's supply. The movement sensor is still the one inside the XIAO **Sense**.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Order it** with [`shake_sensor_gerbers.zip`](hardware/pcb/fabrication/shake_sensor_gerbers.zip): 2 layers, 1.6 mm thick, lead-free finish, 31.3 × 36.8 mm. The [parts list](hardware/pcb/fabrication/shake_sensor_parts_list.csv) and the [placement file](hardware/pcb/fabrication/shake_sensor_placement.csv) are for a maker who also fits the small parts. Fill in the shop's part numbers yourself, because we have not checked any. The [schematic](hardware/pcb/fabrication/shake_sensor_schematic.pdf) shows the circuit, and the folder [`hardware/pcb`](hardware/pcb) opens in KiCad 9.
+
+It has one plug: BATTERY (JST PH, 2 pins), with + and − as marked.
+
+1. Solder the small parts, or let the board's maker do it, and then the battery socket.
+2. Solder a short stiff wire to each BAT pad under the XIAO, pointing straight down. Put the XIAO on with these wires through the two inner holes, + to +. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short. D0 needs no cut here, because the board leaves it open.
+3. Solder two 1 × 7 pin rows for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Cut everything that sticks out below the board to 1.5 mm or less. Two magnets lie right under it.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it from USB only at first, without the battery, and load the program. Then unplug USB, check the battery plug's + and − with a meter, and plug it in.
+
+Measure your radio kit before you order. The height of the radio board's sockets (8.5 mm assumed), the thickness of both boards (1.2 mm) and the length of the pins are our estimates. In the 3D model the board fits the case with these sizes. The pictures of the radio boards are simplified.
 
 ## Loading the firmware
 
@@ -115,14 +150,14 @@ The green light blinks once when the radio works. Five red blinks mean that the 
 
 ## Assembly
 
-Test everything on the table first: load the program, and see that the puck appears on the receiver's web page. Finish all soldering before the battery goes into the case.
+Test everything on the table first: load the program, and see that the puck appears on the receiver's web page. Finish all soldering before the battery goes into the case. With the circuit board, follow its [own steps](#circuit-board) first.
 
 1. Try each magnet on the locker's steel. For the puck alone the direction does not matter. With the holder, each pair must attract: check before you glue.
-2. Glue the four magnets into the pockets in the tub's floor with epoxy, flush or lower. Let it cure fully. Keep magnets apart from each other while you work, because they snap together.
+2. Glue the four magnets into the pockets in the tub's floor with epoxy, flush or lower. Let it cure fully, and then cover the two at the USB end with insulating tape, because metal pins come close to them. Keep magnets apart from each other while you work, because they snap together.
 3. For a puck inside a steel locker, drill through the thin round spot in the tub's long side with a 4.5 mm drill, before anything else is in the case. Smooth the hole.
-4. Fix the radio stack at the end with the USB opening, with **thin** double-sided tape. Thick foam would soak up the shaking. Try a cable before you fix it.
-5. Stick the battery flat between the two fences, over the magnets, with foam tape. Never press, bend or pierce it.
-6. Stick the antenna flat under the lid, as far from the steel as it can be, or lead its cable out through the drilled hole.
+4. Lay the circuit board on its two posts and the low wall, with the USB socket at the opening, and fix it with two **M2 × 5 mm** screws. Longer ones can come through the floor. Wired by hand, the radio stack goes in the same corner instead, on **thin** double-sided tape. Thick foam would soak up the shaking. Try a cable before you fix it.
+5. Stick the battery flat between the two fences, over the magnets, with foam tape. Its wires go over the top to the plug, and must not be pinched. Never press, bend or pierce it.
+6. Stick the antenna flat along the middle of the lid, as far from the steel as it can be, or lead its cable out through the drilled hole.
 7. Glue the rubber plug's peg into its small seat beside the opening.
 8. Check the battery's + and − with a meter against the plug on the board. If they are swapped, change the plug one wire at a time, so that the two never touch. Plug it in and close the lid with the four side screws.
 
@@ -236,6 +271,7 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 - **The strengths are guesses.** Lockers differ a lot, and no real one has been measured. Expect to adjust `sensitivity`.
 - **Charging silences it.** Anybody who plugs a USB charger or power bank into the puck stops it from reporting movements. Being handled before that should already be told.
 - **Steel and range.** Steel weakens the radio, also on the outside. Try the place before you decide on it.
+- **Pull it off by its body, not by the lid.** In a simulation, the lid held twice a 40 N (4 kg) pull on its end in a typical print, but a poor print could break at about 30 N. The floor behind the magnets held 5.8 times a 40 N pull. No print has been tested.
 - **Magnets.** Two or more swallowed magnets can cause serious injury. Glue them in fully, and keep loose ones away from children, pacemakers and other medical implants. Keep the puck away from cards with a magnetic stripe, old tapes and disks.
 - **Only on what is yours.** In a school, office or gym, ask first. Tell the people who share the locker that it reports openings.
 - **Battery.** Keep the puck off hot surfaces and out of lockers that stand in the sun. Do not use a swollen, dented or unprotected cell.
@@ -245,12 +281,12 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 
 ## To make this a product
 
-**Untested so far:** the print, the wiring, the radio range on and in steel, what openings and knocks look like on real lockers, the magnets' grip on thin painted steel, and the battery life.
+**Untested so far:** the print, the wiring, the circuit board, the radio range on and in steel, what openings and knocks look like on real lockers, the magnets' grip on thin painted steel, and the battery life.
 
 - **Record real lockers first:** steel and wood, opened gently and roughly, with doors slamming beside them. Set the limits from those recordings, and count the false notices over weeks.
 - **A way to pause it** from the phone, so that your own openings are not told, and a warning when the puck has not been heard for a while.
 - **A small siren,** if it should do more than tell.
-- **One circuit board** with the radio, the accelerometer and the charger would cut the cost and size.
+- **One circuit board with its own certified radio module,** the accelerometer and the charger, in place of the two bought boards on [ours](#circuit-board). That would cut the cost and make the puck much flatter.
 - **An antenna made for steel,** tuned in its pod on a metal plate.
 - **Its own secret key for each unit,** in place of the one in `config.h`.
 - **Standards to look at:** to be sold as an alarm it would have to meet standards such as IEC 62642 for intrusion systems, EN 50131 in Europe, and what insurers ask for. This design does not try to.
@@ -262,7 +298,7 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 |---|---|
 | [`firmware/shake_sensor`](firmware/shake_sensor) | The program. `shake_sensor.ino` and `locker_watch.h` are about lockers, `wake_up.h` feels the movements. `vibration.h` and `shake_math.h` come from the washing machine sensor. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source. [`hardware/pcb`](hardware/pcb) is the circuit board: KiCad project, files to order it, and `board.py`, which made it |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

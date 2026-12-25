@@ -1,59 +1,250 @@
 {
-  "model": "model.json",
-  "out": ".",
-  "hide": ["holder", "holder_magnets*"],
-  "looks": {
-    "lid": "blue",
-    "usb_plug": "blue",
-    "antenna_pod": "blue",
-    "battery": "lipo",
-    "radio": "xiao_radio",
-    "magnets*": "steel",
-    "*side_screws*": "steel"
+ "model": "model.json",
+ "out": ".",
+ "hide": [
+  "holder",
+  "holder_magnets*"
+ ],
+ "looks": {
+  "lid": "blue",
+  "usb_plug": "blue",
+  "antenna_pod": "blue",
+  "battery": "lipo",
+  "magnets*": "steel",
+  "*side_screws*": "steel",
+  "circuit_board": "pcb",
+  "xiao": "black",
+  "lora_board": "black",
+  "xiao_metal": "steel",
+  "lora_metal": "steel",
+  "board_plug": "cream",
+  "board_screws": "steel"
+ },
+ "cutaway": {
+  "hide": [
+   "*side_screws*",
+   "antenna_pod",
+   "board_screws"
+  ],
+  "cut": [
+   "tub",
+   "lid",
+   "usb_plug"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -13,
+   "remove": "-"
   },
-  "cutaway": {
-    "hide": ["*side_screws*", "antenna_pod"],
-    "cut": ["tub", "lid", "usb_plug"],
-    "plane": {
-      "axis": "y",
-      "at": -13,
-      "remove": "-"
-    },
-    "view": [0.22, -1, 0.42],
-    "scene": [
-      {"name": "locker", "box": [240, 130, 56], "at": [0, 5, -28], "look": "metal"},
-      {"name": "door", "box": [226, 3, 48], "at": [0, -61, -30], "look": "#7d929c"},
-      {"name": "vent_1", "box": [90, 2, 4], "at": [0, -63, -22], "look": "dark"},
-      {"name": "vent_2", "box": [90, 2, 4], "at": [0, -63, -33], "look": "dark"},
-      {"name": "vent_3", "box": [90, 2, 4], "at": [0, -63, -44], "look": "dark"}
+  "view": [
+   0.22,
+   -1,
+   0.42
+  ],
+  "scene": [
+   {
+    "name": "locker",
+    "box": [
+     240,
+     130,
+     56
     ],
-    "labels": {
-      "lid": ["Lid", "the antenna sticks under it"],
-      "battery": ["LiPo battery", "charges by USB-C"],
-      "radio": ["XIAO + LoRa radio", "feels the locker move"],
-      "tub": ["Printed case", "magnets lie in its floor"],
-      "magnets": ["Magnets", "pull off to charge"],
-      "usb_plug": ["Rubber plug", "covers the USB-C socket"],
-      "locker": ["Steel locker", "the puck sits on top"]
-    }
-  },
-  "exploded": {
-    "hide": [],
-    "rows": [["lid", "antenna_pod"], ["*side_screws*"], ["battery", "radio"], ["magnets*"], ["tub", "usb_plug"]],
-    "shift": {
-      "usb_plug": [16, 0, 0],
-      "antenna_pod": [35, 0, 0]
-    },
-    "view": [0.45, -1, 0.55],
-    "labels": {
-      "lid": ["Lid", "printed, no marks on it"],
-      "side_screws": ["Four lid screws", "M2.5 × 8 mm"],
-      "battery": ["LiPo battery", "1000 mAh, protected"],
-      "radio": ["XIAO Sense + LoRa", "Wio-SX1262, 865 MHz"],
-      "magnets": ["Four magnets", "10 × 2 mm, glued in"],
-      "tub": ["Tub", "printed", "l"],
-      "usb_plug": ["Rubber plug", "printed in TPU"],
-      "antenna_pod": ["Antenna pod", "optional, for a puck inside"]
-    }
+    "at": [
+     0,
+     5,
+     -28
+    ],
+    "look": "metal"
+   },
+   {
+    "name": "door",
+    "box": [
+     226,
+     3,
+     48
+    ],
+    "at": [
+     0,
+     -61,
+     -30
+    ],
+    "look": "#7d929c"
+   },
+   {
+    "name": "vent_1",
+    "box": [
+     90,
+     2,
+     4
+    ],
+    "at": [
+     0,
+     -63,
+     -22
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "vent_2",
+    "box": [
+     90,
+     2,
+     4
+    ],
+    "at": [
+     0,
+     -63,
+     -33
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "vent_3",
+    "box": [
+     90,
+     2,
+     4
+    ],
+    "at": [
+     0,
+     -63,
+     -44
+    ],
+    "look": "dark"
+   }
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "the antenna sticks under it"
+   ],
+   "battery": [
+    "LiPo battery",
+    "charges by USB-C"
+   ],
+   "tub": [
+    "Printed case",
+    "magnets lie in its floor"
+   ],
+   "magnets": [
+    "Magnets",
+    "pull off to charge"
+   ],
+   "usb_plug": [
+    "Rubber plug",
+    "covers the USB-C socket"
+   ],
+   "locker": [
+    "Steel locker",
+    "the puck sits on top"
+   ],
+   "circuit_board": [
+    "Circuit board",
+    "joins the parts"
+   ],
+   "lora_board": [
+    "LoRa radio",
+    "sends the news"
+   ],
+   "xiao": [
+    "XIAO Sense",
+    "feels the locker move"
+   ]
   }
+ },
+ "exploded": {
+  "hide": [],
+  "rows": [
+   [
+    "lid",
+    "antenna_pod"
+   ],
+   [
+    "*side_screws*"
+   ],
+   [
+    "board_screws"
+   ],
+   [
+    "battery",
+    "circuit_board",
+    "xiao",
+    "xiao_metal",
+    "lora_board",
+    "lora_metal",
+    "board_plug"
+   ],
+   [
+    "magnets*"
+   ],
+   [
+    "tub",
+    "usb_plug"
+   ]
+  ],
+  "shift": {
+   "usb_plug": [
+    16,
+    0,
+    0
+   ],
+   "antenna_pod": [
+    35,
+    0,
+    0
+   ]
+  },
+  "view": [
+   0.45,
+   -1,
+   0.55
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed, no marks on it"
+   ],
+   "side_screws": [
+    "Four lid screws",
+    "M2.5 × 8 mm"
+   ],
+   "battery": [
+    "LiPo battery",
+    "1000 mAh, protected"
+   ],
+   "magnets": [
+    "Four magnets",
+    "10 × 2 mm, glued in"
+   ],
+   "tub": [
+    "Tub",
+    "printed",
+    "l"
+   ],
+   "usb_plug": [
+    "Rubber plug",
+    "printed in TPU"
+   ],
+   "antenna_pod": [
+    "Antenna pod",
+    "optional, for a puck inside"
+   ],
+   "circuit_board": [
+    "Circuit board",
+    "from the KiCad files"
+   ],
+   "xiao": [
+    "XIAO Sense",
+    "nRF52840, feels movement"
+   ],
+   "lora_board": [
+    "Wio-SX1262",
+    "LoRa radio, 865 MHz"
+   ],
+   "board_screws": [
+    "Two board screws",
+    "M2 × 5 mm"
+   ]
+  }
+ }
 }

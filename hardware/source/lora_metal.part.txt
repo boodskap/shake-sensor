@@ -1,0 +1,17 @@
+partdown 3
+part "Radio module and button" {
+  bought
+  designation "On the LoRa board, soldered on by Seeed"
+  mass 1 g
+  color "#c4c7cc"
+  // rough: simplified from the KiCad board in hardware/pcb. x and y are the case's own
+  designation "USB-C socket, shields and button, soldered on by Seeed"
+  sketch module_plan on xy(9.84 mm) { module = rect(11.6 mm, 11 mm, center: [17.9 mm, -9.3 mm]) }
+  module = extrude(module_plan, 2.8 mm)
+  sketch button_plan on xy(9.14 mm) { button = rect(3.5 mm, 7 mm, center: [31.7 mm, -9.3 mm]) }
+  button = extrude(button_plan, 3.5 mm)
+  // Joins the two in the drawing only
+  sketch link_plan on xy(12.44 mm) { link = rect(8 mm, 2 mm, center: [27 mm, -9.3 mm]) }
+  link = extrude(link_plan, 0.2 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

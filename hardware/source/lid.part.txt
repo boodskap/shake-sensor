@@ -3,10 +3,10 @@ part "Lid" {
   use tub = part("tub.part")
   material "PETG"
   color "#4f8a96"
-  made by print(walls: 4, infill: 30)
-  or made by print(walls: 4, infill: 30), material "ASA"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "ASA"
   let low = tub.rim
-  param thick = 2 mm in 1.6..4 mm "Thickness"
+  param thick = 3 mm in 1.6..4 mm "Thickness"
 
   // Flat plate, printed with its top on the bed
   sketch plan on xy(low) { outline = rect(tub.length, tub.width, corner: 5 mm) }
@@ -15,14 +15,17 @@ part "Lid" {
   sketch lip_plan on plate.bottom {
     outer = rect(tub.length - 4.5 mm, tub.width - 4.5 mm, corner: 2.75 mm)
     inner = rect(tub.length - 6.9 mm, tub.width - 6.9 mm, corner: 1.55 mm)
-    open_end = rect(4 mm, 26 mm, center: [tub.in_x, 0])
+    open_end = rect(4 mm, 33 mm, center: [tub.in_x, 0])
     ring = outer - inner - open_end
   }
   lip = extrude(lip_plan, 2 mm)
   // Blocks that the side screws bite into
   let block_y = tub.in_y - 0.25 mm - 3 mm
-  sketch block_plan on plate.bottom { blocks = repeat(rect(6 mm, 6 mm), at: [[-26.5 mm, block_y], [26.5 mm, block_y], [26.5 mm, -block_y], [-26.5 mm, -block_y]]) }
+  sketch block_plan on plate.bottom { blocks = repeat(rect(12 mm, 6 mm), at: [[-26.5 mm, block_y], [26.5 mm, block_y], [26.5 mm, -block_y], [-26.5 mm, -block_y]]) }
   blocks = extrude(block_plan, 6 mm)
+  // Wider root, because the layers would split there when somebody pulls at the lid
+  sketch root_plan on plate.bottom { roots = repeat(rect(14 mm, 8 mm), at: [[-26 mm, block_y - 1 mm], [26 mm, block_y - 1 mm], [26 mm, 1 mm - block_y], [-26 mm, 1 mm - block_y]]) }
+  roots = extrude(root_plan, 2.4 mm)
   frame f1 = place(origin: [-26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
   frame f2 = place(origin: [26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
   frame b1 = place(origin: [-26.5 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])

@@ -1,0 +1,12 @@
+{
+ "case": "../shake_sensor.step",
+ "z": 5.7,
+ "ignore": [
+  "Circuit board",
+  "Battery socket",
+  "XIAO nRF52840 Sense",
+  "USB socket and shield",
+  "LoRa board",
+  "Radio module and button"
+ ]
+}

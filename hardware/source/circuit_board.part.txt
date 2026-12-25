@@ -1,0 +1,16 @@
+partdown 3
+part "Circuit board" {
+  bought
+  designation "Locker shake sensor board, 2 layers, 1.6 mm"
+  mass 4 g
+  color "#2f6b45"
+  // rough: simplified from the KiCad board in hardware/pcb. x and y are the case's own
+  sketch plan on xy {
+    outline = rect(31.3 mm, 36.8 mm, center: [18.25 mm, 0], corner: 0.6 mm)
+    holes = repeat(circle(d: 2.2 mm), at: [[6 mm, 15 mm], [6 mm, -15 mm]])
+    board = outline - holes
+  }
+  board = extrude(plan, 1.6 mm)
+  frame screws = place(board.top, at: [[6 mm, 15 mm], [6 mm, -15 mm]])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -14,9 +14,9 @@ part "Holder" {
   sketch seat_plan on tray.top { seat = rect(tub.length + 2 * gap, tub.width + 2 * gap, corner: 5.5 mm) }
   seat = cut(seat_plan, depth: 2.2 mm)
   // Four more magnets, right below those in the puck
-  sketch pocket_plan on xy(base) { pockets = repeat(circle(d: tub.pocket_d), at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [23.5 mm, 13 mm], [23.5 mm, -13 mm]]) }
+  sketch pocket_plan on xy(base) { pockets = repeat(circle(d: tub.pocket_d), at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [29 mm, 9.3 mm], [29 mm, -9.3 mm]]) }
   pockets = cut(pocket_plan, depth: 2.2 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame magnets = place(pockets.floor, at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [23.5 mm, 13 mm], [23.5 mm, -13 mm]])
+  frame magnets = place(pockets.floor, at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [29 mm, 9.3 mm], [29 mm, -9.3 mm]])
   frame print_bed = place(tray.bottom, at: [0, 0])
 }

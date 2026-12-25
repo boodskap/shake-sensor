@@ -1,0 +1,59 @@
+{
+ "title": "Pull at the lid",
+ "format": "5.159",
+ "target": 2,
+ "body": "lid",
+ "inputs": [
+  "tub.length",
+  "tub.width"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1u532gv2166136261;axis=z;parts=0bapn,2,0 2adiv,1,0 3x2p7,1,1 4q21q,1,0 5rywu,8,0 68mby,1,0 6rznd,1,0 oxcqk,4,4 popsp,1,0 qecxl,1,0 stak5,1,0 tcn2z,1,0 uowrw,1,0 zco49,1,0;3x2p7:contact=-36.5,36.5,-36.5,36.5 -21,21,-21,21 22.2,31.2,22.2,28.2;oxcqk:contact=-36.5,36.5,-28.8,-28.8,24.2,24.2,-24.2,-24.2,28.8,28.8 -21,21,-21,-21,13.5,13.5,-13.5,-13.5,21,21 22.2,31.2,22.9,22.9,22.9,22.9,27.5,27.5,27.5,27.5;3x2p7:material=PETG;oxcqk:material=304 stainless;tub.length @ tub.length:mm1:73 @ tub.length=73;tub.width @ tub.width:mm1:42 @ tub.width=42;3x2p7:layout=3070,0,0,0,14.1,73,42,9;#=lhh0rc",
+  "touches": "0=1;0:3x2p7=1;0:oxcqk=0.97;1=1;1:3x2p7=1;1:oxcqk=0.97;2=1;2:3x2p7=1;2:oxcqk=0.97;3=1;3:3x2p7=1;3:oxcqk=0.97;4=0.46;4:3x2p7=0.46",
+  "strength": "formed=",
+  "answer": "source=d1u532gv2166136261;axis=z;solid=3131901143;strength=1741464460;up=[0,0,1];asked=3933538981;seconds=13"
+ },
+ "partBox": [
+  [-36.5,-21,22.2],
+  [36.5,21,31.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Front left",
+   "faces": [
+    "pilot_f1 hole [0,1,0] from [-27.55,-18.75,24.15] to [-25.45,-12,26.25] 0t7z-lpm3-289-@70yj"
+   ]
+  },
+  {
+   "name": "Front right",
+   "faces": [
+    "pilot_f2 hole [0,1,0] from [25.45,-18.75,24.15] to [27.55,-12,26.25] 0t7z-lpm3-289-@ep3y"
+   ]
+  },
+  {
+   "name": "Back left",
+   "faces": [
+    "pilot_b1 hole [0,1,0] from [-27.55,12,24.15] to [-25.45,18.75,26.25] 0t7z-lpm3-289-@rt9b"
+   ]
+  },
+  {
+   "name": "Back right",
+   "faces": [
+    "pilot_b2 hole [0,1,0] from [25.45,12,24.15] to [27.55,18.75,26.25] 0t7z-lpm3-289-@i2aa"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Fingers on the end",
+   "faces": [
+    "plate flat [1,0,0] from [36.5,-16,28.2] to [36.5,16,30.4] 0t7z-lpm3-100-@a0tp"
+   ],
+   "force": [0,0,"40 N"]
+  }
+ ]
+}

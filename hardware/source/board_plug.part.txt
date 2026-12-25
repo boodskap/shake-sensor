@@ -1,0 +1,11 @@
+partdown 3
+part "Battery socket" {
+  bought
+  designation "JST PH socket, 2 pins, B2B-PH-K-S"
+  mass 0.3 g
+  color "#efeade"
+  // rough: simplified from the KiCad board in hardware/pcb. x and y are the case's own
+  sketch plan on xy(1.6 mm) { housing = rect(4.5 mm, 5.9 mm, center: [6.4 mm, 5.4 mm]) }
+  housing = extrude(plan, 6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

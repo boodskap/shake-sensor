@@ -1,0 +1,13 @@
+partdown 3
+part "LoRa board" {
+  bought
+  designation "Seeed Wio-SX1262 for XIAO with antenna, face down on two 1x7 pin rows"
+  mass 5 g
+  color "#23262b"
+  // rough: simplified from the KiCad board in hardware/pcb. x and y are the case's own
+  sketch sockets_plan on xy(1.6 mm) { sockets = repeat(rect(17.8 mm, 2.5 mm), at: [[22.5 mm, -16.92 mm], [22.5 mm, -1.68 mm]]) }
+  sockets = extrude(sockets_plan, 11.04 mm)
+  sketch lora_plan on xy(12.64 mm) { lora = rect(21.54 mm, 17.88 mm, center: [22.68 mm, -9.3 mm], corner: 2 mm) }
+  lora = extrude(lora_plan, 1.2 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
