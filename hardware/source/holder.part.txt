@@ -1,0 +1,22 @@
+partdown 3
+part "Holder" {
+  use tub = part("tub.part")
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  param gap = 0.5 mm in 0.3..1 mm "Gap around the puck"
+  let base = 3.2 mm
+  // Tray for lockers and cupboards that are not steel. Its underside takes double-sided tape
+  sketch plan on xy { outline = rect(tub.length + 2 * gap + 4 mm, tub.width + 2 * gap + 4 mm, corner: 7.5 mm) }
+  tray = extrude(plan, base + 2.2 mm)
+  // The low rim keeps the puck from creeping away when the door slams
+  sketch seat_plan on tray.top { seat = rect(tub.length + 2 * gap, tub.width + 2 * gap, corner: 5.5 mm) }
+  seat = cut(seat_plan, depth: 2.2 mm)
+  // Four more magnets, right below those in the puck
+  sketch pocket_plan on xy(base) { pockets = repeat(circle(d: tub.pocket_d), at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [23.5 mm, 13 mm], [23.5 mm, -13 mm]]) }
+  pockets = cut(pocket_plan, depth: 2.2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame magnets = place(pockets.floor, at: [[-18 mm, 13 mm], [-18 mm, -13 mm], [23.5 mm, 13 mm], [23.5 mm, -13 mm]])
+  frame print_bed = place(tray.bottom, at: [0, 0])
+}

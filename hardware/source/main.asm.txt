@@ -1,0 +1,34 @@
+partdown 3
+assembly "Locker shake sensor" {
+  use tub = part("tub.part")
+  use lid = part("lid.part")
+  use usb_plug = part("usb_plug.part")
+  use magnets = part("magnet.part", copies: 4)
+  use battery = part("battery.part")
+  use radio = part("radio.part")
+  use side_screws = part("side_screw.part", copies: 2)
+  use back_side_screws = part("side_screw.part", copies: 2)
+  use holder = part("holder.part")
+  use holder_magnets = part("magnet.part", copies: 4)
+  use antenna_pod = part("antenna_pod.part")
+
+  joint lid_on = fixed(tub.home, lid.home, same_way: true)
+  joint plug_in = fixed(tub.home, usb_plug.home, same_way: true)
+  joint magnets_in = fixed(tub.magnets, magnets.foot)
+  joint battery_in = fixed(tub.battery_at, battery.foot)
+  joint radio_in = fixed(tub.radio_at, radio.foot)
+  joint screws_in = fixed(tub.screw_places, side_screws.seat, same_way: true)
+  joint back_screws_in = fixed(tub.screw_places_back, back_side_screws.seat, same_way: true)
+
+  fit lid_threads = threaded(side_screws, lid, pitch: 0.45 mm)
+  fit back_lid_threads = threaded(back_side_screws, lid, pitch: 0.45 mm)
+
+  // The optional holder stands in front of the puck
+  frame beside = place(origin: [0, -60 mm, 0], z: [0, 0, 1])
+  joint holder_at = fixed(beside, holder.home, same_way: true)
+  joint holder_magnets_in = fixed(holder.magnets, holder_magnets.foot)
+
+  // The optional antenna pod stands beside the puck
+  frame pod_place = place(origin: [75 mm, 0, 0], z: [0, 0, 1])
+  joint pod_at = fixed(pod_place, antenna_pod.seat, same_way: true)
+}
