@@ -34,7 +34,7 @@ There is no solar panel, because lockers stand in dark places. A larger battery 
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Using it](#using-it) · [How it decides](#how-it-decides) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [Packaging](#packaging) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -279,6 +279,12 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. Anyone in range could learn when the locker is opened. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the locker sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 225 x 145 x 85 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 **Untested so far:** the print, the wiring, the circuit board, the radio range on and in steel, what openings and knocks look like on real lockers, the magnets' grip on thin painted steel, and the battery life.
@@ -301,6 +307,7 @@ The puck keeps within 30 seconds of sending a day, which is The Things Network's
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source. [`hardware/pcb`](hardware/pcb) is the circuit board: KiCad project, files to order it, and `board.py`, which made it |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
