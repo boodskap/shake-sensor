@@ -188,7 +188,7 @@ The accelerometer stays on in its low-power mode and compares its readings 52 ti
 
 - **Disturbed:** three of those looks within ten seconds saw a movement.
 - **Over:** nothing moved for `hold_min` minutes, and the news has arrived.
-- **How much counts:** by our reading of the chip's documents, readings have to differ by about 0.19 g at sensitivity 8, 0.06 g at 10 and 2 g at 1. Nobody has measured what a real locker does.
+- **How much counts:** readings should have to differ by about 0.19 g at sensitivity 8, 0.06 g at 10 and 2 g at 1. That is calculated and not checked on a board, and nobody has measured what a real locker does.
 
 `wake_up.h` only feels movement and knows nothing about lockers. With `vibration.h` and `shake_math.h`, it can be copied unchanged into any other product with this board.
 
@@ -199,7 +199,7 @@ Expect to charge it **after 9 to 12 months**. That is an estimate for a new 1000
 | Per day | About mAh |
 |---|---|
 | Sleeping, at 20 µA (at 50 µA) | 0.5 (1.2) |
-| The accelerometer, always on, at about 25 µA | 0.6 |
+| The accelerometer, always on, taken as 25 µA: check it in the chip's data sheet | 0.6 |
 | 24 hourly reports | 0.2 |
 | The cell's own loss, taken as 3% a month, and its protection board | 1.1 |
 | **Together** | **2.4 (3.1)** |
