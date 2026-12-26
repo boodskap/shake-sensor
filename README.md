@@ -10,8 +10,9 @@ A small battery puck that sticks to a locker, cupboard or cash box, feels when s
 
 > [!IMPORTANT]
 > **This is a convenience, not a certified burglar alarm.** It can miss an opening, and it can report a harmless knock. Do not rely on it to protect valuables or people.
->
-> It is a proof of concept that a company can take further. The program compiles and its logic is tested on a computer with made-up movements. Nothing has been printed, wired or tried on a real locker yet. Have someone qualified check the design and the wiring before you use it.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
 
 ## What it does
 
