@@ -4,6 +4,10 @@ A small battery puck that sticks to a locker, cupboard or cash box, feels when s
 
 ![The puck between the optional holder and the optional antenna pod](docs/images/puck.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > **This is a convenience, not a certified burglar alarm.** It can miss an opening, and it can report a harmless knock. Do not rely on it to protect valuables or people.
 >
@@ -112,9 +116,7 @@ The BAT pads are under the XIAO: solder that lead before the radio board covers 
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#locker-shake-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It adds protection against a battery plugged in the wrong way round, and two capacitors at the radio's supply. The movement sensor is still the one inside the XIAO **Sense**.
 
